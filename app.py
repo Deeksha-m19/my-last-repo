@@ -104,6 +104,9 @@ def forgot_password():
     if request.method == "POST":
         data = request.get_json()
         email = (data.get("email") or "").strip().lower()
+        if not mailer.is_configured():
+            return jsonify({"success": False,
+                            "message": "Email delivery is not configured yet."}), 503
 
         conn = get_db()
         user = conn.execute("SELECT * FROM Users WHERE email = ?", (email,)).fetchone()
@@ -116,7 +119,7 @@ def forgot_password():
                         f"Open this link within 30 minutes:\n{base.rstrip('/')}/reset-password/{token}")
 
         return jsonify({"success": True,
-                        "message": "If that email is registered, a reset link has been sent to it."})
+                        "message": "If this account is eligible for demo email delivery, reset instructions will be sent."})
 
     return render_template("forgot_password.html")
 
@@ -316,8 +319,8 @@ def api_health_report_submit():
                 "SELECT email FROM Users WHERE role IN ('Admin', 'Health Officer') "
                 "AND email NOT LIKE '%@healthwatch.in'").fetchall()
             for official in officials:
-                mailer.send(official["email"], f"High outbreak risk: {village['name']}",
-                            f"High outbreak risk predicted for {village['name']}: "
+                mailer.send(official["email"], f"DEMO: High outbreak risk prediction for {village['name']}",
+                            f"Classroom simulation only; this is not an actual outbreak warning. High risk predicted for {village['name']}: "
                             f"{diarrhea} diarrhea, {fever} fever cases reported.")
 
         conn.commit()
