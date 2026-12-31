@@ -72,13 +72,6 @@ python app.py
 - Cloud deployment for large-scale monitoring.
 - Advanced AI models for improved outbreak prediction.
 - Multi-language support for rural communities.
-
-## Original project credits
-
-Upstream project: https://github.com/kartiksahu2927/Smart-Health-Surveillance-and-Early-Warning-System
-
-
-
 ### Vercel email configuration
 
 In the Vercel project settings, add `BREVO_API_KEY` (sensitive), `MAIL_SENDER` (Brevo-verified sender), and `MAIL_ALLOWED_RECIPIENTS` (comma-separated authorized test addresses) to Production environment variables. Add `APP_URL` with the production URL for reset links, then redeploy. No API key belongs in GitHub. Only authorized demo recipients receive mail. Outbreak emails are explicitly labeled as simulated data. Password reset depends on the temporary demonstration account database remaining available; it is not production-grade account recovery.
